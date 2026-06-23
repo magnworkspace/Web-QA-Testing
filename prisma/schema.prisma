@@ -1,0 +1,105 @@
+// Vantage QA Portal — data model
+// Replaces the hardcoded arrays from the original prototype's renderVals().
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Project {
+  id        String          @id @default(cuid())
+  name      String          @unique
+  createdAt DateTime        @default(now())
+  sites     Site[]
+  issues    Issue[]
+  runs      TestRun[]
+  checklist ChecklistItem[]
+}
+
+/// A website added via the "Add website" dropdown to test & monitor.
+model Site {
+  id        String   @id @default(cuid())
+  name      String
+  url       String
+  device    String   @default("desktop") // mobile | tablet | desktop
+  status    String   @default("active")  // active | paused
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId String
+  audits    Audit[]
+  createdAt DateTime @default(now())
+
+  @@index([projectId])
+}
+
+model Issue {
+  id          String   @id @default(cuid())
+  code        String // e.g. UI-241
+  title       String
+  severity    String // critical | high | medium | low
+  status      String   @default("open") // open | inprogress | resolved
+  page        String
+  browser     String
+  assignee    String
+  description String
+  steps       Json // [{ n, t }]
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId   String
+  createdAt   DateTime @default(now())
+
+  @@index([projectId])
+}
+
+model TestRun {
+  id        String   @id @default(cuid())
+  name      String
+  env       String
+  status    String // passed | failed | running
+  pass      Int      @default(0)
+  fail      Int      @default(0)
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId String
+  createdAt DateTime @default(now())
+
+  @@index([projectId])
+}
+
+model ChecklistItem {
+  id        String  @id @default(cuid())
+  key       String // r1, a2, ...
+  groupKey  String // resp, a11y, ...
+  groupName String
+  label     String
+  state     String? // pass | fail | skip | null
+  sortOrder Int     @default(0)
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId String
+
+  @@unique([projectId, key])
+  @@index([projectId])
+}
+
+/// A PageSpeed Insights result for a Site (real Lighthouse data).
+model Audit {
+  id             String   @id @default(cuid())
+  site           Site     @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  siteId         String
+  device         String // mobile | desktop
+  performance    Int?
+  accessibility  Int?
+  bestPractices  Int?
+  seo            Int?
+  lcp            String?
+  inp            String?
+  cls            String?
+  fcp            String?
+  tbt            String?
+  si             String?
+  fetchedAt      DateTime @default(now())
+
+  @@index([siteId])
+}

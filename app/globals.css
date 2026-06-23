@@ -1,0 +1,36 @@
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+:root{
+  --bg:#eef2f8; --surface:#ffffff; --surface-2:#f5f8fc; --surface-3:#eaf0f8;
+  --border:#e4eaf3; --border-strong:#d6deea;
+  --text:#0f1a2c; --text-2:#56657d; --text-3:#93a1b5;
+  --primary:oklch(0.56 0.155 256); --primary-2:oklch(0.62 0.12 232); --primary-soft:oklch(0.95 0.03 256);
+  --pass:oklch(0.60 0.13 162); --pass-soft:oklch(0.95 0.045 162);
+  --warn:oklch(0.70 0.12 70); --warn-soft:oklch(0.95 0.06 80);
+  --fail:oklch(0.57 0.18 22); --fail-soft:oklch(0.95 0.045 25);
+  --side-bg:#0a1120; --side-surface:#121d33; --side-text:#aebbd0; --side-dim:#5f6f8a;
+  --side-active:rgba(96,140,255,.16); --side-active-text:#f0f5ff; --side-border:rgba(255,255,255,.07);
+  --shadow:0 1px 2px rgba(15,26,44,.05),0 6px 20px rgba(15,26,44,.06);
+  --shadow-sm:0 1px 2px rgba(15,26,44,.06);
+}
+[data-theme="dark"]{
+  --bg:#080d17; --surface:#101a2c; --surface-2:#0c1424; --surface-3:#17233c;
+  --border:#1d2942; --border-strong:#2a3a58;
+  --text:#e9eef8; --text-2:#94a4be; --text-3:#5d6e8b;
+  --primary:oklch(0.69 0.15 256); --primary-2:oklch(0.74 0.11 232); --primary-soft:oklch(0.32 0.07 256);
+  --pass:oklch(0.74 0.13 162); --pass-soft:oklch(0.30 0.05 162);
+  --warn:oklch(0.80 0.12 75); --warn-soft:oklch(0.33 0.05 75);
+  --fail:oklch(0.67 0.17 22); --fail-soft:oklch(0.33 0.07 22);
+  --side-bg:#060b14; --side-surface:#0d1626; --side-text:#aebbd0; --side-dim:#5f6f8a;
+  --side-active:rgba(96,140,255,.20); --side-active-text:#f0f5ff; --side-border:rgba(255,255,255,.06);
+  --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.4); --shadow-sm:0 1px 3px rgba(0,0,0,.35);
+}
+@keyframes vqpulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes vqspin{to{transform:rotate(360deg)}}
+input[type=range].vqslider{-webkit-appearance:none;appearance:none;background:transparent;cursor:ew-resize}
+input[type=range].vqslider::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:100%;background:transparent;cursor:ew-resize}
+::placeholder{color:var(--text-3)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:8px;border:2px solid transparent;background-clip:content-box}
+button{font-family:inherit}
