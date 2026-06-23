@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { resolveProject } from "@/lib/data";
+import { resolveProject, getOrCreateProject } from "@/lib/data";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
   if (!url) return NextResponse.json({ error: "Enter a valid website URL" }, { status: 400 });
 
   const device = ["mobile", "tablet", "desktop"].includes(body.device) ? body.device : "desktop";
-  const project = await resolveProject(body.project ?? null);
+  const project = await getOrCreateProject(body.project ?? null);
   if (!project) return NextResponse.json({ error: "No project found" }, { status: 400 });
 
   const name =
